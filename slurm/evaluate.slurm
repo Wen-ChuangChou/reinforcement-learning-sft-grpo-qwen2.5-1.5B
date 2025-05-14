@@ -1,19 +1,19 @@
 #!/bin/bash
+#SBATCH --job-name=open-r1-eval
+#SBATCH --nodes=1
+#SBATCH --gpus-per-node=4
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
 #SBATCH --ntasks-per-node=1
-#SBATCH --gres=gpu:8
-#SBATCH --partition=hopper-prod
+#SBATCH --time=12:00:00
+#SBATCH --partition=capella
 #SBATCH --output=./logs/%x-%j.out
 #SBATCH --err=./logs/%x-%j.err
-#SBATCH --requeue
+#SBATCH --mail-user=wen-chuang.chou@tu-dresden.de
+#SBATCH --mail-type=ALL
 
-# Specific configuration optimized for the Hugging Face Compute Cluster
-# Be ye warned this may not work on other clusters!
-module load cuda/12.4
-
-set -x -e
-
-source ~/.bashrc
-source openr1/bin/activate
+module load release/24.04  GCCcore/13.2.0 Python/3.11.5 CUDA/12.4.0
+source env/openr1/bin/activate
 
 TASK_NAME=$1
 TASKS=$2
