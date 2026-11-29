@@ -178,6 +178,8 @@ eval_results/
 results/
 Qwen/
 trained_models/
+docs
 
 .vscode/
+.agents/
 .python-version

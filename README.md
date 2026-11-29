@@ -53,7 +53,11 @@ This script evaluates the fine-tuned model on the `MATH-500` benchmark dataset. 
 
 The following table presents the pass@1 accuracy of different models on the `AIME 2024`, `MATH-500`, and `GPQA Diamond` benchmarks. Evaluation followed the script described above.
 
-The `Qwen2.5-Math-7B-Instruct` model (student) was fine-tuned using data distilled from the `DeepSeek R1` model (teacher), resulting in a substantial performance gain on the AIME 2024 benchmark—from **13.3%** to **56.7%** pass@1 accuracy.
+The `Qwen2.5-Math-7B-Instruct` model was fine-tuned on `OpenR1-Math-220k` (reasoning data distilled from DeepSeek-R1), resulting in a substantial performance gain on the AIME 2024 benchmark—from **13.3%** to **56.7%** pass@1 accuracy, matching the official `DeepSeek-R1-Distill-Qwen-7B` model released in the DeepSeek-R1 paper under the same evaluation setup.
+
+- **Original (before training):** Base `Qwen2.5-Math-7B-Instruct` checkpoint prior to SFT.
+- **Fine-tuned (DeepSeek-R1 distilled data):** `Qwen2.5-Math-7B-Instruct` trained with reasoning traces distilled from DeepSeek-R1 (`OpenR1-Math-220k`).
+- **Official Distill Reference (`DeepSeek-R1-Distill-Qwen-7B`):** Official model from the DeepSeek-R1 paper using the same distillation method, evaluated here to verify reproducibility.
 
 <div align="center">
   <table>
@@ -67,19 +71,19 @@ The `Qwen2.5-Math-7B-Instruct` model (student) was fine-tuned using data distill
     </thead>
     <tbody>
       <tr>
-        <td style="text-align:center;">Qwen2.5-Math-7B-Instruct<br> (Original)</td>
+        <td style="text-align:center;">Qwen2.5-Math-7B-Instruct<br>(Before training / Original)</td>
         <td style="text-align:center;">13.3</td>
         <td style="text-align:center;">80.2</td>
         <td style="text-align:center;">28.3</td>
       </tr>
       <tr>
-        <td style="text-align:center;">Qwen2.5-Math-7B-Instruct<br>(Fine-tuned on DeepSeek R1 distilled data)</td>
+        <td style="text-align:center;">Qwen2.5-Math-7B-Instruct<br>(Fine-tuned on DeepSeek-R1 distilled data)</td>
         <td style="text-align:center;">56.7</td>
         <td style="text-align:center;">89.8</td>
         <td style="text-align:center;">54.5</td>
       </tr>
       <tr>
-        <td style="text-align:center;">DeepSeek-R1-Distill-Qwen-7B<br> (Teacher)</td>
+        <td style="text-align:center;">DeepSeek-R1-Distill-Qwen-7B<br>(Official DeepSeek-R1 reference)</td>
         <td style="text-align:center;">53.3</td>
         <td style="text-align:center;">93.2</td>
         <td style="text-align:center;">53.0</td>
